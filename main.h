@@ -47,10 +47,13 @@
 	
 #endif
 
-const uint BUTTON_PIN = 23;
+// TODO: Change this to a good GPIO PIN as not available on original Pi Pico:
+// Lets pick 21?
+const uint BUTTON_PIN = 16;
 // Set to true for most pins, or false if using the BOOT button
 // on a Pimoroni Pico-Lipo
-const bool BUTTON_PIN_PULLUP = false;
+// TODO: Set this to pull up so that just a simple grounding will set it - assume hte PicoLipo had a pull up on it?
+const bool BUTTON_PIN_PULLUP = true;
 const uint LED_PIN = 25;
 
 int main(void);

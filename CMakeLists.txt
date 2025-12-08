@@ -61,7 +61,7 @@ pico_add_extra_outputs(pico-pattern)
 #
 add_custom_target(
         pio_cvideo_sync_datasheet DEPENDS
-	Pioasm
+	pioasm
 	${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.hex
 	${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.pio.h
 )
@@ -78,7 +78,7 @@ add_custom_command(
 
 add_custom_target(
         pio_cvideo_data_datasheet DEPENDS
-	Pioasm
+	pioasm
 	${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.hex
 	${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.pio.h
 )
