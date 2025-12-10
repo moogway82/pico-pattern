@@ -34,8 +34,8 @@
 // - pio: The PIO to attach this to
 // - sm: The state machine number
 // - offset: The instruction memory offset the program is loaded at
-// - pin_base: The number of the first GPIO pin to use in the PIO
-// - pin_count: The number of consecutive GPIO pins to write to
+// - pin_base: The number of the first GPIO pin to use in the PIO       CJ: 3
+// - pin_count: The number of consecutive GPIO pins to write to         CJ: 3 - So 3 pins from pin 3 = GPIO: 3,4,5
 // - freq: The frequency of the PIO state machine
 // 
 void cvideo_data_initialise_pio(PIO pio, uint sm, uint offset, uint pin_base, uint pin_count, double freq) {

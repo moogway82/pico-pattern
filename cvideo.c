@@ -72,27 +72,27 @@ unsigned short border[32] = {
     BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, BORD, 
 };
 
-#if opt_colour!=2
-// Vertical sync (long/long)
-//
-unsigned short vsync_ll[32] = {
-    VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
-    VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
-};
+#if opt_colour < 2
+    // Vertical sync (long/long)
+    //
+    unsigned short vsync_ll[32] = {
+        VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
+        VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
+    };
 
-// Vertical sync (short/short)
-//
-unsigned short vsync_ss[32] = {
-    VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
-    VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
-};
+    // Vertical sync (short/short)
+    //
+    unsigned short vsync_ss[32] = {
+        VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
+        VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
+    };
 
-// Vertical sync (long/short)
-//
-unsigned short vsync_ls[32] = {
-    VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
-    VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
-};
+    // Vertical sync (long/short)
+    //
+    unsigned short vsync_ls[32] = {
+        VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSHI, // Long sync pulse
+        VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, // Short sync pulse
+    };
 
 #else
 	
@@ -288,11 +288,11 @@ void cvideo_dma_handler(void) {
             dma_channel_set_read_addr(dma_channel_0, vsync_ll, true);
             break;
         case 3:
-            dma_channel_set_read_addr(dma_channel_0, vsync_ls, true);
+            dma_channel_set_read_addr(dma_channel_0, vsync_ls, true); // Same as "border" for RGBHV mode
             break;
         case 4 ... 5:
         case 310 ... 312:
-            dma_channel_set_read_addr(dma_channel_0, vsync_ss, true);
+            dma_channel_set_read_addr(dma_channel_0, vsync_ss, true); // Same as "border" for RGBHV mode
             break;
 
         // Then the border scanlines
