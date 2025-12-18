@@ -81,7 +81,7 @@
     #define HSLO        0x4010
     #define HSHI        0x4018
     #define VSLO        0x4000
-    #define VSHI        0x4010
+    #define VSHI        0x4008
     // BORD must contain the sync level information as it is written by the sync PIO and not the data PIO
     #define BORD        0x8018
     #define gpio_base   3

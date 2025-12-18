@@ -68,12 +68,12 @@ add_custom_target(
 add_custom_command(
         OUTPUT ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.hex
         DEPENDS ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio
-        COMMAND Pioasm -o hex ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.hex
+        COMMAND pioasm -o hex ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.hex
 )
 add_custom_command(
         OUTPUT ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.pio.h
         DEPENDS ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio
-        COMMAND Pioasm ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.pio.h
+        COMMAND pioasm ${CMAKE_CURRENT_LIST_DIR}/cvideo_sync.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_sync.pio.h
 )
 
 add_custom_target(
@@ -85,12 +85,12 @@ add_custom_target(
 add_custom_command(
         OUTPUT ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.hex
         DEPENDS ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio
-        COMMAND Pioasm -o hex ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.hex
+        COMMAND pioasm -o hex ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.hex
 )
 add_custom_command(
         OUTPUT ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.pio.h
         DEPENDS ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio
-        COMMAND Pioasm ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.pio.h
+        COMMAND pioasm ${CMAKE_CURRENT_LIST_DIR}/cvideo_data.pio ${CMAKE_CURRENT_LIST_DIR}/generated/cvideo_data.pio.h
 )
 
 
