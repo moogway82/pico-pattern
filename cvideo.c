@@ -97,8 +97,8 @@ unsigned short border[32] = {
 #else
 	
 unsigned short vsync_ll[32] = {
-    VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, 
-    VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO, VSLO,
+    VSLO, VSLO, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, 
+    VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI, VSHI,
 };
 
 #define vsync_ss border
@@ -287,9 +287,15 @@ void cvideo_dma_handler(void) {
         case 1 ... 2:
             dma_channel_set_read_addr(dma_channel_0, vsync_ll, true);
             break;
+#if opt_colour == 3
+        case 3:
+            dma_channel_set_read_addr(dma_channel_0, vsync_ll, true); // Same as "border" for RGBHV mode
+            break;
+#else
         case 3:
             dma_channel_set_read_addr(dma_channel_0, vsync_ls, true); // Same as "border" for RGBHV mode
             break;
+#endif
         case 4 ... 5:
         case 310 ... 312:
             dma_channel_set_read_addr(dma_channel_0, vsync_ss, true); // Same as "border" for RGBHV mode

@@ -80,7 +80,7 @@
     #define colour_max  0x7
     #define HSLO        0x4010
     #define HSHI        0x4018
-    #define VSLO        0x4000 // 
+    #define VSLO        0x4000
     #define VSHI        0x4010
     // BORD must contain the sync level information as it is written by the sync PIO and not the data PIO
     #define BORD        0x8018
